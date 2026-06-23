@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Course Portal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="topbar">
+            <div>
+                <p class="eyebrow">AI Learning Platform</p>
+                <h1>Course Management</h1>
+            </div>
+            <button id="refreshBtn" class="secondary-btn" type="button">Refresh</button>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 id="formTitle">Add Course</h2>
+                    <p>Create a new course or edit an existing one.</p>
+                </div>
+                <button id="cancelEditBtn" class="link-btn hidden" type="button">Cancel edit</button>
+            </div>
+
+            <form id="courseForm" class="course-form">
+                <input type="hidden" id="courseId">
+
+                <label>
+                    Course name
+                    <input id="courseName" type="text" placeholder="Generative AI" required>
+                </label>
+
+                <label>
+                    Instructor
+                    <input id="instructor" type="text" placeholder="Instructor name" required>
+                </label>
+
+                <label>
+                    Level
+                    <select id="level" required>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </label>
+
+                <label>
+                    Duration
+                    <input id="duration" type="number" min="1" step="1" placeholder="20" required>
+                </label>
+
+                <label>
+                    Price
+                    <input id="price" type="number" min="0" step="0.01" placeholder="4999" required>
+                </label>
+
+                <button id="submitBtn" class="primary-btn" type="submit">Add Course</button>
+            </form>
+        </section>
+
+        <section class="filters">
+            <label>
+                Search by level
+                <select id="searchLevel">
+                    <option value="">All levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </label>
+
+            <label>
+                Max price
+                <input id="searchPrice" type="number" min="0" step="0.01" placeholder="Any price">
+            </label>
+
+            <button id="clearFiltersBtn" class="secondary-btn" type="button">Clear</button>
+        </section>
+
+        <p id="message" class="message" role="status"></p>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Courses</h2>
+                    <p id="courseCount">No courses loaded.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Course</th>
+                            <th>Instructor</th>
+                            <th>Level</th>
+                            <th>Duration</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courseTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
